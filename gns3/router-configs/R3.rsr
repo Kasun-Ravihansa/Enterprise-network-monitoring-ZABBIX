@@ -1,0 +1,31 @@
+# 2026-12-01 11:54:16 by RouterOS 7.22.1
+# system id = ------------
+#
+/interface ethernet
+set [ find default-name=ether1 ] disable-running-check=no
+set [ find default-name=ether2 ] disable-running-check=no
+set [ find default-name=ether3 ] disable-running-check=no
+set [ find default-name=ether4 ] disable-running-check=no
+set [ find default-name=ether5 ] disable-running-check=no
+set [ find default-name=ether6 ] disable-running-check=no
+set [ find default-name=ether7 ] disable-running-check=no
+set [ find default-name=ether8 ] disable-running-check=no
+/routing ospf instance
+add name=ospf-instance router-id=3.3.3.3
+/routing ospf area
+add instance=ospf-instance name=backbone
+/snmp community
+set [ find default=yes ] addresses=192.168.166.129/32 name=----------------
+/ip address
+add address=192.168.30.1/24 comment="Branch 02 LAN" interface=ether1 network=192.168.30.0
+add address=10.0.13.2/30 comment="WAN to R1" interface=ether2 network=10.0.13.0
+add address=10.0.23.2/30 comment="WAN to R2" interface=ether3 network=10.0.23.0
+add address=192.168.166.12/24 comment="Zabbix Management" interface=ether4 network=192.168.166.0
+/ip dhcp-client
+add interface=ether1 name=client1
+/routing ospf interface-template
+add area=backbone networks=192.168.30.0/24 passive
+add area=backbone networks=10.0.13.0/30
+add area=backbone networks=10.0.23.0/30
+/snmp
+set contact="Network Administrator" enabled=yes location="Branch 02 - R3"

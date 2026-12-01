@@ -1,0 +1,40 @@
+# Credentials and sensitive files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+secrets/
+credentials/
+
+# Virtual machine files
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+
+# GNS3 temporary and large files
+*.log
+*.tmp
+*.bak
+*.autosave
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE files
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Backup files
+*~
+*.old
